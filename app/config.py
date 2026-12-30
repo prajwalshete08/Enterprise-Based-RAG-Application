@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -9,7 +10,8 @@ class Settings(BaseSettings):
     aws_secret_access_key:str=''
     s3_bucket:str=''
     database_url:str=''  # Render PostgreSQL External Database URL
-    embed_model:str='voyage-4-lite'
+    voyage_api_key:str=''
+    embed_model:str=Field(default='voyage-4-lite', validation_alias=AliasChoices('VOYAGE_EMBEDDING_MODEL', 'EMBED_MODEL'))
     chat_model:str='llama-3.3-70b-versatile'
     embed_dim:int=1024
     max_upload_bytes:int=10485760
